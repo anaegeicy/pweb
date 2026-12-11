@@ -43,7 +43,6 @@ header input {
   border: 1px solid #555;
 }
 
-/* SIDEBAR */
 aside {
   grid-area: sidebar;
   background-color: rgba(255, 255, 255, 0.3);
