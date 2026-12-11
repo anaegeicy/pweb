@@ -1,0 +1,245 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+body {
+  background-color: #9c8089;
+  color: #111;
+}
+
+/* NÍVEL 1: Grid principal com 4 áreas */
+.container {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  grid-area: header;
+  background-color: rgb(189, 157, 162);
+  padding: 15px 20px;
+  border-bottom: 1px solid #555;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+header h1 {
+  font-size: 22px;
+}
+
+header input {
+  padding: 6px 10px;
+  width: 250px;
+  border: 1px solid #555;
+}
+
+/* SIDEBAR */
+aside {
+  grid-area: sidebar;
+  background-color: rgba(255, 255, 255, 0.3);
+  padding: 20px;
+  border-right: 1px solid #555;
+}
+
+aside h3 {
+  margin-bottom: 10px;
+}
+
+aside ul {
+  list-style-type: square;
+  padding-left: 20px;
+}
+
+aside li {
+  margin-bottom: 8px;
+}
+
+aside a {
+  color: #111;
+  text-decoration: none;
+}
+
+aside a:hover {
+  text-decoration: underline;
+}
+
+/* MAIN E GRADE DE VÍDEOS (Grid aninhado) */
+main {
+  grid-area: main;
+  padding: 20px;
+}
+
+main h2 {
+  margin-bottom: 15px;
+}
+
+.grade-videos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+/* NÍVEL 2: Card com Flexbox por dentro */
+.card {
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid #555;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.miniatura {
+  height: 140px;
+  background-color: rgb(189, 157, 162);
+  border: 1px solid #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  overflow: hidden;
+}
+
+.miniatura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card h4 {
+  color: #b0003a;
+}
+
+.canal {
+  font-size: 13px;
+  font-weight: bold;
+  color: #444;
+}
+
+.card p {
+  font-size: 14px;
+}
+
+/* SEÇÕES EXTRAS DO SEU CÓDIGO ANTIGO */
+.bloco-extra {
+  background-color: rgba(255, 255, 255, 0.6);
+  padding: 15px;
+  border: 1px solid #555;
+  margin-bottom: 20px;
+}
+
+.bloco-extra h3 {
+  color: #b0003a;
+  margin-bottom: 10px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  background-color: rgb(189, 157, 162);
+}
+
+th, td {
+  padding: 8px;
+  border: 1px solid #555;
+}
+
+details {
+  margin-bottom: 10px;
+  background: white;
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+summary {
+  font-weight: bold;
+  cursor: pointer;
+  color: #d81b60;
+}
+
+details p {
+  margin-top: 5px;
+  color: #555;
+}
+
+form {
+  max-width: 400px;
+}
+
+.campo {
+  margin-bottom: 12px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.campo input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #555;
+}
+
+button[type="submit"] {
+  background-color: rgb(192, 155, 161);
+  color: black;
+  border: 1px solid #555;
+  padding: 8px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+  grid-area: footer;
+  background-color: rgb(189, 157, 162);
+  padding: 15px;
+  text-align: center;
+  border-top: 1px solid #555;
+  font-size: 14px;
+}
+
+/* NÍVEL 3: Responsividade (< 700px) */
+@media (max-width: 700px) {
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main"
+      "footer";
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  header input {
+    width: 100%;
+  }
+
+  aside {
+    border-right: none;
+    border-bottom: 1px solid #555;
+  }
+
+  .grade-videos {
+    grid-template-columns: 1fr;
+  }
+}
