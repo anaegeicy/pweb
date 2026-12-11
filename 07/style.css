@@ -10,7 +10,6 @@ body {
   color: #111;
 }
 
-/* NÍVEL 1: Grid principal com 4 áreas */
 .container {
   display: grid;
   grid-template-columns: 200px 1fr;
@@ -91,7 +90,6 @@ main h2 {
   margin-bottom: 25px;
 }
 
-/* NÍVEL 2: Card com Flexbox por dentro */
 .card {
   background-color: rgba(255, 255, 255, 0.7);
   border: 1px solid #555;
@@ -132,7 +130,6 @@ main h2 {
   font-size: 14px;
 }
 
-/* SEÇÕES EXTRAS DO SEU CÓDIGO ANTIGO */
 .bloco-extra {
   background-color: rgba(255, 255, 255, 0.6);
   padding: 15px;
@@ -214,7 +211,6 @@ footer {
   font-size: 14px;
 }
 
-/* NÍVEL 3: Responsividade (< 700px) */
 @media (max-width: 700px) {
   .container {
     grid-template-columns: 1fr;
